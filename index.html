@@ -269,7 +269,9 @@ const ISL=['Ilhas Gêmeas','Enseada Mariscada','A Concha Salgada','Os Pilares','
 ISL.forEach((n,i)=>REG.push([n,1440+(i%2)*182,150+Math.floor(i/2)*92,170,74,'#3d8fc0',[n],1]));
 const regFish=r=>F.map((f,i)=>i).filter(i=>r[6].some(s=>inMap(F[i],s)));
 const inSel=f=>map==='all'||(map[0]==='@'?REG.find(r=>r[0]===map.slice(1))[6].some(s=>inMap(f,s)):inMap(f,map));
-$('map').innerHTML='<option value="all">Todos os mapas</option>'+[...MAPS].sort((a,b)=>a.localeCompare(b,'pt')).map(m=>`<option>${esc(m)}</option>`).join('');
+const DLC=['Baía de Fiarlongo','Ilhas Gêmeas','Enseada Mariscada','A Concha Salgada','Os Pilares','Mansão Rompessal','Recife Baixocorte','Forte dos Saqueadores','Gamorga Amaldiçoada','Profundezas Submersas','Rocha Incubadora'];
+const opts=l=>l.sort((a,b)=>a.localeCompare(b,'pt')).map(m=>`<option>${esc(m)}</option>`).join('');
+$('map').innerHTML='<option value="all">Todos os mapas</option><optgroup label="Jogo base">'+opts(MAPS.filter(m=>!DLC.includes(m)))+'</optgroup><optgroup label="DLC Mar da Tristeza">'+opts(MAPS.filter(m=>DLC.includes(m)))+'</optgroup>';
 function card(f,i){const n=i+1,[name,en,area,spot,l,odds,tip]=f,img=IMG[n];
 return `<article class="fish${got.has(n)?' done':''}" data-n="${n}">
 <button class="pic" aria-label="${got.has(n)?'Desmarcar':'Marcar'} ${esc(name)}" aria-pressed="${got.has(n)}">${img?`<img src="${img}" alt="${esc(name)}" loading="lazy">`:svg(n,l)}<span class="ck"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
