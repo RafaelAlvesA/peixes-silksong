@@ -47,6 +47,13 @@ button,input,select{font:inherit;color:inherit}
 .btn:hover{background:rgba(234,227,210,.06)}.btn:active{scale:.96}
 .btn.pri{background:var(--silk);border-color:var(--silk);color:#fff}.btn.pri:hover{background:#c63c44}
 .msg{font-style:italic}
+.login{position:absolute;right:18px;top:64px;z-index:20;width:min(340px,calc(100% - 36px));background:#0f1a22;border:1px solid var(--line2);border-radius:3px;padding:16px;text-align:left;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.login h2{font-size:20px;margin:0 0 10px}
+.login label{display:grid;gap:2px;font-size:15px;color:var(--mute);margin-bottom:10px}
+.login input{height:44px;border-radius:3px;border:1px solid var(--line2);background:var(--bg);padding:0 12px;font-size:17px;width:100%}
+.login .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.login .row .btn{flex:1}
+.login .err{color:#f0a3a3;font-size:15px;margin:8px 0 0;min-height:1em}
+.login .x{position:absolute;right:8px;top:6px;border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer;width:36px;height:36px}
 .tabs{display:flex;justify-content:center;gap:4px;border-bottom:1px solid var(--line);background:var(--bg)}
 .tabs button{height:48px;padding:0 26px;border:0;background:none;cursor:pointer;font-family:Cinzel,serif;font-size:17px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s ease-out}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--silk)}
@@ -296,9 +303,26 @@ const SB_URL='https://inxncpcoatehfwoxwwux.supabase.co',SB_KEY='sb_publishable_n
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
 let user=null,note='';
 function authUI(){const el=$('auth');if(!sb){el.innerHTML='<span class="msg">Progresso salvo só neste navegador.</span>';return}
-if(user){const nm=(user.user_metadata?.full_name||user.email||'').split(' ')[0];
+if(user){const nm=(user.user_metadata?.full_name||'').split(' ')[0]||(user.email||'').split('@')[0];
 el.innerHTML=`<span class="msg">${esc(note||('Progresso salvo na conta de '+nm))}</span><button class="btn" id="out">Sair</button>`;$('out').onclick=()=>sb.auth.signOut()}
-else el.innerHTML=`<span class="msg">${esc(note||'Entre para salvar o progresso em qualquer aparelho.')}</span><button class="btn pri" id="in">Entrar com Google</button>`,$('in').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})}
+else{el.innerHTML=`<span class="msg">${esc(note||'Entre para salvar o progresso em qualquer aparelho.')}</span><button class="btn pri" id="in">Entrar com Google</button><button class="btn" id="inmail">Entrar com e-mail</button>`;
+$('in').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+$('inmail').onclick=openLogin}}
+function openLogin(){if($('login'))return $('lg-email').focus();
+$('auth').insertAdjacentHTML('afterend',`<form class="login" id="login" novalidate><button type="button" class="x" id="lg-x" aria-label="Fechar">×</button><h2>Entrar com e-mail</h2>
+<label>E-mail<input type="email" id="lg-email" autocomplete="email" required></label>
+<label>Senha (mínimo 8 caracteres)<input type="password" id="lg-pass" autocomplete="current-password" minlength="8" required></label>
+<div class="row"><button class="btn pri" id="lg-in" type="submit">Entrar</button><button class="btn" id="lg-up" type="button">Criar conta</button></div><p class="err" id="lg-err" role="alert"></p></form>`);
+const f=$('login'),err=t=>$('lg-err').textContent=t;
+$('lg-x').onclick=()=>f.remove();$('lg-email').focus();
+const go=async up=>{const email=$('lg-email').value.trim(),password=$('lg-pass').value;
+if(!/^\S+@\S+\.\S+$/.test(email))return err('Digite um e-mail válido.');if(password.length<8)return err('A senha precisa ter pelo menos 8 caracteres.');
+err(up?'Criando conta...':'Entrando...');
+const{data,error}=up?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+if(error){const c=error.code||'';err(c==='invalid_credentials'?'E-mail ou senha incorretos.':c==='user_already_exists'?'Já existe uma conta com esse e-mail. Use Entrar.':c==='weak_password'?'Senha fraca. Use pelo menos 8 caracteres, misturando letras e números.':c==='over_request_rate_limit'?'Muitas tentativas. Espere alguns minutos e tente de novo.':'Não deu para entrar: '+error.message);return}
+if(up&&!data.session)return err('Conta criada. Confira seu e-mail para confirmar o cadastro.');
+f.remove()};
+f.onsubmit=e=>{e.preventDefault();go(false)};$('lg-up').onclick=()=>{$('lg-pass').autocomplete='new-password';go(true)}}
 async function pull(){const{data,error}=await sb.from('capturas').select('peixe');if(error){note='Não deu para carregar seu progresso. Recarregue a página.';authUI();return}
 const remote=new Set(data.map(r=>r.peixe)),extra=[...got].filter(n=>!remote.has(n));
 if(extra.length){const{error:e2}=await sb.from('capturas').insert(extra.map(peixe=>({peixe})));if(!e2)extra.forEach(n=>remote.add(n))}
