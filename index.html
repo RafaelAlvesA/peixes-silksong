@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peixes do Mar da Tristeza</title>
+<meta name="description" content="Checklist dos 60 peixes da expansão Sea of Sorrow de Hollow Knight: Silksong, com locais, iscas, mapa e progresso salvo na sua conta.">
+<meta name="claude:search" content="Checklist dos 60 Reelbugs (peixes) da expansão Sea of Sorrow de Hollow Knight: Silksong, na ordem do catálogo do jogo. Cada peixe mostra local de pesca, isca necessária, chances por área e dicas, com marcação de capturados e barra de progresso pelos marcos de recompensa. Visual escuro no estilo do jogo, com títulos em serifa clássica, ornamentos finos e destaque em vermelho, parecido com o catálogo de colecionáveis do jogo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08090c;--deep:#0f1a22;--card:#0c1319;--line:rgba(234,227,210,.14);--line2:rgba(234,227,210,.32);--ink:#eae3d2;--mute:#9aa3a6;--silk:#b8323a;--gold:#c8a96a;--sea:#8fb8c9;--lava:#e0874a;--life:#e0679a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--silk);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="peixes.js"></script>
+</head>
+<body>
+
+<style>
+.top{background:radial-gradient(90% 120% at 50% 120%,#13242f 0%,#0b1218 45%,var(--bg) 80%);border-bottom:1px solid var(--line);padding:40px 0 28px;text-align:center}
+.top h1{font-size:clamp(30px,5.4vw,50px);letter-spacing:.02em}
+.fil{display:block;width:min(520px,90%);height:24px;margin:12px auto 10px;color:var(--ink);opacity:.75}
+.top p{color:var(--mute);margin:0 auto;max-width:62ch;font-style:italic}
+.prog{margin:26px auto 0;max-width:900px;display:grid;gap:12px;text-align:left}
+.count{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:center}
+.count b{font-family:Cinzel,serif;font-size:42px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+.count span{color:var(--mute)}
+.bar{position:relative;height:6px;background:#141b21;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bar i{position:absolute;top:-6px;bottom:-6px;width:1px;background:var(--line2)}.bar i.ok{background:var(--gold)}
+.fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--silk);transition:width .3s ease-out}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.mk{border:1px solid var(--line);border-radius:3px;padding:8px 10px;font-size:14.5px;color:var(--mute);line-height:1.3;text-align:center}
+.mk b{display:block;font-family:Cinzel,serif;font-size:22px;line-height:1.1;color:var(--ink)}
+.mk strong{display:block;color:var(--ink);font-weight:600}
+.mk.ok{border-color:rgba(200,169,106,.55)}.mk.ok b,.mk.ok strong{color:var(--gold)}
+@media(max-width:600px){.marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.top{position:relative}
+.auth{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin:-22px 0 14px;font-size:15.5px;color:var(--mute);min-height:40px}
+.btn{height:40px;padding:0 16px;border-radius:3px;border:1px solid var(--line2);background:transparent;cursor:pointer;font-size:16px;transition:background-color .15s ease-out,scale .15s ease-out}
+.btn:hover{background:rgba(234,227,210,.06)}.btn:active{scale:.96}
+.btn.pri{background:var(--silk);border-color:var(--silk);color:#fff}.btn.pri:hover{background:#c63c44}
+.msg{font-style:italic}
+.tabs{display:flex;justify-content:center;gap:4px;border-bottom:1px solid var(--line);background:var(--bg)}
+.tabs button{height:48px;padding:0 26px;border:0;background:none;cursor:pointer;font-family:Cinzel,serif;font-size:17px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s ease-out}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--silk)}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="auth" id="auth"></div>
+  <h1>Peixes do Mar da Tristeza</h1>
+  <svg class="fil" viewBox="0 0 600 24" aria-hidden="true"><path d="M14 12Q150 10.2 270 11.5v1Q150 13.8 14 12zM586 12Q450 10.2 330 11.5v1Q450 13.8 586 12z" fill="currentColor"/><path d="M300 3l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M288 12c-6-6-16-7-26-3M312 12c6-6 16-7 26-3M288 12c-6 6-16 7-26 3M312 12c6 6 16 7 26 3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="300" cy="12" r="1.8" fill="currentColor"/></svg>
+  <p>Os 60 peixes na ordem do catálogo. Toque num peixe para marcar.</p>
+  <div class="prog">
+   <div class="count"><b id="got">0</b><span>de 60 espécies capturadas</span></div>
+   <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+   <div class="marks" id="marks"></div>
+  </div>
+ </div>
+</header>
+<div class="tabs" role="tablist" aria-label="Vistas"><button role="tab" id="t-lista" aria-selected="true" aria-controls="v-lista">Lista</button><button role="tab" id="t-mapa" aria-selected="false" aria-controls="v-mapa">Mapa</button></div>
+<div id="v-lista" role="tabpanel" aria-labelledby="t-lista">
+
+
+<style>
+.tools{position:static;z-index:5;background:rgba(8,9,12,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 0}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.tools label.qf{flex:1.4 1 220px}
+.tools label{display:grid;gap:2px;font-size:14.5px;color:var(--mute);flex:1 1 160px}
+.tools input[type=search],.tools select{width:100%;height:44px;border-radius:3px;border:1px solid var(--line2);background:var(--deep);padding:0 12px;font-size:17px}
+.tools select option{background:#0f1a22}
+.grp{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:22px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--line2);position:relative}
+.grp::after{content:"";position:absolute;left:0;bottom:-4px;width:7px;height:7px;background:var(--bg);border:1px solid var(--ink);transform:rotate(45deg)}
+.grp:first-child{margin-top:0}
+.grp h2{font-size:24px}.grp span{color:var(--mute);font-size:15.5px;font-style:italic;font-variant-numeric:tabular-nums lining-nums}
+@media(min-width:900px){.tools{position:sticky;top:0}html{scroll-padding-top:100px}.grp{scroll-margin-top:100px}}
+@media(max-width:600px){.grp span{flex-basis:100%}}
+</style>
+<nav class="tools" aria-label="Filtros">
+ <div class="wrap">
+  <label class="qf">Buscar<input type="search" id="q" placeholder="Peixe ou área"></label>
+  <label>Mapa<select id="map"></select></label>
+  <label>Isca<select id="lure"><option value="all">Todas</option><option value="std">Isca do Linhador</option><option value="lava">Isca de Lava</option><option value="life">Isca de Sangue Vital</option></select></label>
+  <label>Situação<select id="st"><option value="all">Todos</option><option value="miss">Só os que faltam</option><option value="got">Só os capturados</option></select></label>
+  <label>Agrupar<select id="grp"><option value="game">Ordem do jogo</option><option value="map">Por mapa</option></select></label>
+ </div>
+</nav>
+
+<style>
+.list{padding:22px 0 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.fish{position:relative;display:grid;grid-template-columns:88px 1fr;gap:14px;background:var(--card);border:1px solid var(--line2);border-radius:3px;padding:14px;transition:border-color .2s ease-out,background-color .2s ease-out}
+.fish.done{border-color:var(--line);background:#0a0e12}
+.pic{width:88px;height:88px;background:radial-gradient(circle at 50% 45%,#1a2c38,#0b1218 72%);display:grid;place-items:center;border:0;padding:0;cursor:pointer;position:relative;outline:1px solid oklch(1 0 0 / .1);outline-offset:-1px;transition:scale .15s ease-out}
+.pic:active{scale:.96}
+.pic img,.pic svg{width:74px;height:74px;object-fit:contain;transition:opacity .15s ease-out}
+.done .pic img{opacity:.5}
+.pic .ck{position:absolute;right:-7px;top:-7px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);display:grid;place-items:center;color:var(--ink)}
+.pic .ck svg{width:14px;height:14px;opacity:0;scale:.25;filter:blur(4px);transition:opacity .2s cubic-bezier(.2,0,0,1),scale .2s cubic-bezier(.2,0,0,1),filter .2s cubic-bezier(.2,0,0,1)}
+.done .pic .ck{background:var(--silk);border-color:var(--silk)}
+.done .pic .ck svg{opacity:1;scale:1;filter:blur(0)}
+.n{font-size:14.5px;color:var(--mute);font-variant-numeric:lining-nums}
+.fish h3{margin:0;font-size:22px;line-height:1.15;font-weight:600}
+.area{color:var(--gold);font-size:16px;margin-top:2px}
+.spot{margin:6px 0 0;font-size:16px;text-wrap:pretty}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lure{font-size:14px;padding:1px 9px;border-radius:2px;border:1px solid currentColor;font-weight:600}
+.l-std{color:var(--sea)}.l-lava{color:var(--lava)}.l-life{color:var(--life)}
+.odds{font-size:15px;color:var(--mute);margin-top:6px;text-wrap:pretty}
+.tip{font-size:15.5px;margin-top:6px;padding-left:10px;border-left:2px solid var(--silk);color:#efd9d3;text-wrap:pretty}
+.hint{font-size:15.5px;margin-top:6px;font-style:italic;color:var(--ink)}
+.empty{color:var(--mute);padding:30px 0;text-align:center;font-style:italic}
+.foot{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding:18px 0 40px}
+.foot a{color:var(--ink)}
+</style>
+<main class="list">
+ <div class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Nenhum peixe com esse filtro.</p>
+ </div>
+</main>
+</div>
+<style>
+.mapv{padding:22px 0 40px}
+.mapv p.lead{color:var(--mute);font-style:italic;margin:0 0 14px;text-align:center}
+.mapbox{overflow-x:auto;border:1px solid var(--line);border-radius:3px;background:radial-gradient(80% 90% at 50% 50%,#0e1820,#07080b)}
+.mapbox svg{display:block;width:100%;min-width:760px;height:auto}
+.reg{cursor:pointer}
+.reg rect,.reg polygon{fill-opacity:.13;stroke-width:2.5;transition:fill-opacity .15s ease-out}
+.reg:hover rect,.reg:focus-visible rect{fill-opacity:.28}
+.reg.none{cursor:default}.reg.none rect{fill-opacity:.05;stroke-opacity:.45}
+.reg.none text.lb{fill-opacity:.45}
+.reg:focus-visible{outline:none}.reg:focus-visible rect{stroke:#fff}
+text.lb{font-family:Cinzel,serif;font-size:19px;fill:#eae3d2;text-anchor:middle;pointer-events:none}
+.bd circle{fill:#b8323a}.bd text{font-family:Cinzel,serif;font-size:19px;font-weight:600;fill:#fff;text-anchor:middle;font-variant-numeric:tabular-nums lining-nums}
+.bd.ok circle{fill:#0b1218;stroke:#c8a96a;stroke-width:2}.bd.ok text{fill:#c8a96a}
+.sea text.hd{font-family:Cinzel,serif;font-size:22px;fill:#8fb8c9;text-anchor:middle}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:12px 0 0;color:var(--mute);font-size:15.5px}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:6px;background:var(--silk)}.legend i.ok{background:none;border:2px solid var(--gold)}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin-top:22px}
+.rlist button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border:1px solid var(--line2);border-radius:3px;background:var(--card);cursor:pointer;text-align:left;font-size:17px;transition:background-color .15s ease-out}
+.rlist button:hover{background:#111b23}
+.rlist b{font-family:Cinzel,serif;font-size:18px;color:var(--silk);font-variant-numeric:tabular-nums lining-nums}.rlist b.ok{color:var(--gold)}
+</style>
+<section id="v-mapa" class="mapv" role="tabpanel" aria-labelledby="t-mapa" hidden>
+ <div class="wrap">
+  <p class="lead">Número em vermelho: peixes dessa área que você ainda pode capturar. Toque numa área para ver a lista.</p>
+  <div class="mapbox"><svg id="mapsvg" viewBox="80 40 1720 820" role="img" aria-label="Mapa de Pharloom com peixes que faltam por área"></svg></div>
+  <div class="legend"><span><i></i>peixes que faltam</span><span><i class="ok"></i>área completa</span></div>
+  <div class="rlist" id="rlist"></div>
+ </div>
+</section>
+<footer class="foot">
+ <div class="wrap">Nomes em português da tradução oficial do jogo, segundo a Hollow Knight Wiki; o nome em inglês fica ao lado do número para buscar em guias. Chances por lançamento vêm de guias da comunidade e podem variar entre versões do jogo. Hollow Knight: Silksong e suas imagens pertencem à Team Cherry; site de fã, sem afiliação. Fontes: <a href="https://hollowknight.wiki/w/Reelbugs/Names_in_Other_Languages">Hollow Knight Wiki</a>, <a href="https://sea-of-sorrow.com/fish-locations">sea-of-sorrow.com</a>, <a href="https://gamesfuze.com/locations/silksong-sea-of-sorrow-all-60-fish-locations/">GamesFuze</a>, <a href="https://www.keengamer.com/articles/guides/silksong-dlc-fishing-guide-and-all-fish-locations/">KeenGamer</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3854689210">guia da Steam</a>.</div>
+</footer>
+
+<script>
+{
+const S='std',L='lava',B='life';
+const LURE={std:'Isca do Linhador',lava:'Isca de Lava',life:'Isca de Sangue Vital'};
+// [nome, área, onde pescar, isca, chances, dica]
+const F=[
+['Fusofino','Spindlefin','Os Pilares','Lance do Subnadador no mar aberto dos Pilares, ou na doca do submarino nas Ilhas Gêmeas.',S,'Ilhas Gêmeas 28%, Os Pilares 25%, A Concha Salgada 15%'],
+['Sligue','Slig','Baía de Fiarlongo','Na água ao lado do submarino na Baía de Fiarlongo, ou na doca do submarino nas Profundezas Submersas.',S,'Bilebrejo 38%, Baía de Fiarlongo 38%, A Concha Salgada 30%'],
+['Mínimo','Squibble','Mansão Rompessal','Ao lado do gazebo leste da mansão, na orla do Forte dos Saqueadores ou nas docas da Baía de Fiarlongo.',S,'Forte dos Saqueadores 40%, Bilebrejo 38%, Baía de Fiarlongo 38%'],
+['Flinnzin','Flinnlin','Mansão Rompessal','Siga a orla até o gazebo da direita e lance no mar. Também sai no mar aberto pelo barco.',S,'Mansão Rompessal 29%, Forte dos Saqueadores 21%'],
+['Espreitim Marinho','Sea Criggle','Enseada Mariscada','Doca do submarino na Enseada Mariscada, perto do ponto de chegada, ou na orla da Baía de Fiarlongo.',S,'Enseada Mariscada 32%, Baía de Fiarlongo 16%'],
+['Salriço','Salt Urchin','A Concha Salgada','Doca do submarino na Concha Salgada, ou na água da Enseada Mariscada.',S,'Enseada Mariscada 32%, A Concha Salgada 30%'],
+['Cuegongue','Cuegong','Mansão Rompessal','Gazebo leste da mansão; também sai nos Pilares.',S,'Mansão Rompessal 29%, Os Pilares 25%'],
+['Eremita Carapaça','Shell Hermit','Recife Baixocorte','Só no recife: lance na água do meio, perto da doca do submarino.',S,'Recife Baixocorte 53%','Os três ermitões saem no mesmo ponto: pegue todos de uma vez.'],
+['Eremita Vagem','Pod Hermit','Recife Baixocorte','Água central do recife.',S,'Recife Baixocorte 24%','O mais raro dos três ermitões. Fique no ponto até ele aparecer.'],
+['Eremita Cone','Cone Hermit','Recife Baixocorte','Água central do recife.',S,'Recife Baixocorte 48%'],
+['Grendis Vermelho','Red Grendis','Enseada Mariscada','Na atracação do Subnadador na Enseada Mariscada, ou nas docas dos Pilares e Rocha Incubadora.',S,'Baía de Fiarlongo 42%, Os Pilares 25%, Enseada Mariscada 16%'],
+['Mínimo Plasmificado','Plasmified Squibble','Gamorga Amaldiçoada','Margem esquerda / doca do submarino de Gamorga.',B,'Gamorga 33%','Precisa da isca Sangue Vital (marco de 36).'],
+['Aquatokk','Watertokk','Gamorga Amaldiçoada','Margem esquerda / doca do submarino de Gamorga.',B,'Gamorga 36%'],
+['Plasmela','Plasmella','Gamorga Amaldiçoada','Margem esquerda / doca do submarino de Gamorga.',B,'Gamorga 24% a 36% (fontes divergem)'],
+['Bailarina','Sorsha','Profundezas Submersas','Cavernas de algas de cima, pela doca do submarino.',S,'Profundezas Submersas 29%'],
+['Lidra','Lydra','Profundezas Submersas','Cavernas de algas de cima, pela doca do submarino.',S,'Profundezas Submersas 29%'],
+['Laoma','Laoma','Profundezas Submersas','Água parada perto do topo da área.',S,'Profundezas Submersas 28%'],
+['Gel do Mar','Sea Gel','Profundezas Submersas','Água parada perto do topo da área.',S,'Profundezas Submersas 25%'],
+['Gel Plasmificado','Plasmified Gel','Profundezas Submersas','Água parada do topo.',B,'Profundezas Submersas 20%','Volte aqui com a Sangue Vital junto do Plasmamor.'],
+['Plasmamor','Plasmamor','Profundezas Submersas','Água parada perto do centro / cavernas de cima.',B,'Profundezas Submersas 15%','Menor chance da lista: reserve tempo e Seda.'],
+['Grande Gel do Mar','Grand Sea Gel','Profundezas Submersas','Desça até a piscina pequena do fundo e use a isca padrão.',S,'Profundezas Submersas 26%','Não use Sangue Vital aqui sem querer: ela chama o chefe secreto Plasmídia.'],
+['Véu da Dama','Lady\'s Veil','Profundezas Submersas','Mesma piscina do fundo do Grande Gel do Mar.',S,'Profundezas Submersas 42%'],
+['Musgopugo','Mosspuggle','Gruta Musgosa','Desça até o fundo e entre na sala da piscina à esquerda.',S,'Covil dos Vermes 22%, Gruta Musgosa 19%, Ninho de Tecelã Atla 17%','Um dos primeiros fáceis do continente.'],
+['Pendralim','Pendralin','Gruta Musgosa','Mesma sala da esquerda, no fundo.',S,'Ninho de Tecelã Atla 36%, Gruta Musgosa 32%, Verdânia 29%'],
+['Esquelim','Chask','A Medula','Lago de lava da Medula com a isca de Lava. Também morde em água comum no Covil dos Vermes.',L,'Covil dos Vermes 30%, Docas Profundas 22%, A Medula 22%','Dá para pegar antes da isca de Lava pescando no Covil dos Vermes.'],
+['Meduloso','Marrowmunda','A Medula','Lago de lava a leste da Medula.',L,'A Medula 29%, Docas Profundas 11%, Campos Longínquos 11%'],
+['Rochacro','Borne','A Medula','Lava da Medula ou das Docas Profundas.',L,'Docas Profundas 22%, A Medula 22%, Ninho de Tecelã Atla 14%'],
+['Cascudo','Chuttle','A Medula','Lava da Medula ou das Docas Profundas.',L,'Ninho de Tecelã Atla 23%, Docas Profundas 21%, O Abismo 14%'],
+['Cascudo das Gemas','Gem Chuttle','Docas Profundas','Piscinas de lava de baixo, embaixo da Filha da Forja.',L,'Docas Profundas 29%, O Abismo 29%'],
+['Lavanil','Lavaslig','Docas Profundas','Piscinas de lava de baixo / cachoeira de lava.',L,'Docas Profundas 29%, O Abismo 29%'],
+['Globouriço','Skurklin','Campos Longínquos','Lava na arena da Quarto Vozerio, nas piscinas do leste.',L,'Campos Longínquos 24%, Docas Profundas 11%'],
+['Salornia','Salornia','Campos Longínquos','Dentro da caverna do Mestre da Corrida Veloz.',S,'Caverna do Mestre da Corrida 56%','Ponto liberado mais tarde na história (Ato 3). O Asalva também sai aqui.'],
+['Folhacinza','Greyleaf','Pântano Cinzento','Piscinas do sul, perto da entrada de Campânula.',S,'Pântano Cinzento 29%, Bosque dos Lumes 9%'],
+['Trapin','Raggle','Pântano Cinzento','Piscinas do sul, perto da entrada de Campânula.',S,'Pântano Cinzento 33%'],
+['Gordevora','Squarb','Pântano Cinzento','Na beira do Lago dos Corbos, no leste de Pântano Cinzento.',S,'Pântano Cinzento 42%'],
+['Saporrubro','Ooglig','Bosque dos Lumes','Da margem da água dentro do matagal.',S,'Bosque dos Lumes 43%'],
+['Lagotim','Pondpollo','Cascomadeira','Lagoa de baixo no caminho a oeste de Campânula.',S,'Cascomadeira 37%, Memorium 35%'],
+['Quebra-galho','Splinterswim','Cascomadeira','Logo à esquerda da estação da Besta dos Sinos.',S,'Cascomadeira 34%, Memorium 22%'],
+['Mantara','Mandara','Cascomadeira','Logo à esquerda da estação da Besta dos Sinos.',S,'Cascomadeira 29%'],
+['Servitor Lis','Servitor Lis','Ninho de Tecelã Atla','Na água ao lado do banco do santuário.',S,'Ninho de Tecelã Atla 45%, Bilebrejo 36%'],
+['Fusourado','Gildspindle','Salões Supremos','Piscinas calmas das torres de cima.',S,'Salões Supremos 30%'],
+['Anjim','Engel','Salões Supremos','Só nas piscinas elevadas das torres.',S,'Salões Supremos 24%'],
+['Ferroso','Smelg','Claustroforjas','Piscina de lava interna do Caldeirão.',L,'Claustroforjas 29%'],
+['Caquinho','Shardfin','Claustroforjas','Caldeirão das Claustroforjas ou lava da arena da Quarto Vozerio nos Campos Longínquos.',L,'Claustroforjas 29%, Campos Longínquos 24%'],
+['Ouriço Crostal','Crust Urchin','O Rochedo','Desça até a parte de crosta e pesque na piscina rasa.',S,'O Rochedo 40%'],
+['Odara-dara','Okara-kara','Monte Plumídio','Piscinas frias da montanha (a de baixo).',S,'Monte Plumídio 45%'],
+['Mneminita','Mneminite','Monte Plumídio','Piscinas frias da montanha.',S,'Monte Plumídio 39%'],
+['Mnemonodita','Mnemonodite','Monte Plumídio','Lago dentro da caverna de Veio Brilhoso.',S,'Monte Plumídio 42%','Exige avanço na história para chegar à caverna.'],
+['Ligeirim','Scutter','Cascomadeira','À esquerda da estação da Besta dos Sinos, no Bosque dos Lumes ou nas piscinas sob as jaulas de Caminho dos Pecadores.',S,'Bosque dos Lumes 35%, O Rochedo 20%'],
+['Bocagosma','Mucklip','Bilebrejo','Área principal (sala da piscina alta) ou piscinas de Caminho dos Pecadores.',S,'Caminho dos Pecadores 30%, Bosque dos Lumes 24%, Bilebrejo 11%'],
+['Mosquitim-do-pântano','Squittle','Bilebrejo','Muckwater de baixo.',S,'Bilebrejo 36%, Caminho dos Pecadores 36%'],
+['Morgo','Morg','Bilebrejo','Muckwater de baixo ou Canais Pestilentos.',S,'Caminho dos Pecadores 36%, Bosque dos Lumes 29%, Bilebrejo 22%'],
+['Baracria','Scradlug','Bilebrejo','Embaixo das plataformas de madeira de onde pulam os Slubberlugs, perto do banco secreto.',S,'Bilebrejo 62%'],
+['Conchadouro','Golsac','Bilebrejo','Suba até a muckwater de cima; também sai nos Canais Pestilentos.',S,'Bilebrejo 14%, Canais Pestilentos 8%','Chance baixa: costuma ser um dos últimos do continente.'],
+['Mosquitim-cuspidor','Spit Squittle','Canais Pestilentos','Canal parado embaixo das Vias Campanárias.',S,'Lago Pálido 38%, Canais Pestilentos 38%'],
+['Cegode','Gorrag','Canais Pestilentos','Lado leste, no canal de baixo.',S,'Lago Pálido 23%, Canais Pestilentos 23%'],
+['Asalva','Whitewing','Lago Pálido','Água limpa perto de Pulgatopia.',S,'Lago Pálido 40%, Bilebrejo 35%, caverna do Mestre da Corrida 28%'],
+['Florim','Fleur','Lago Pálido','Água limpa perto de Pulgatopia.',S,'Lago Pálido 45%'],
+['Chupa-casca','Floonid','Lago Pálido','Água limpa perto de Pulgatopia.',S,'Bilebrejo 35%, Lago Pálido 32%'],
+['Folhaseca','Greenleaf','Memorium','Piscinas da seção Verdânia do Memorium.',S,'Memorium 48%, Verdânia 36%']
+];
+const MS=[[12,'Ritual do Linheiro','lista completa de dicas'],[22,'Isca de Lava','pesca em lava'],[36,'Chave do quarto','abre a Isca de Sangue Vital'],[60,'Coleção completa','troféu final']];
+const IMG=window.FISH_IMG||{};
+const KEY='reelbugs-sos-v1';
+let got=new Set();try{const v=localStorage.getItem(KEY);if(v)got=new Set(JSON.parse(v))}catch(e){}
+// dicas que o próprio jogo mostra no catálogo do Raspão Servissal
+const HINT={16:'Em cavernas úmidas repletas de sal e algas.',40:'Ao lado do musgo, em um santuário de aranhas.',60:'Antigamente vivendo em cavernas verdejantes perdidas no tempo. Poderia ainda existir?'};
+let lure='all',st='all',map='all',grp='game',q='';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hue=n=>(n*47)%360;
+const svg=(n,l)=>`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 40c10-16 30-20 44-8l10-8v32l-10-8c-14 12-34 8-44-8z" fill="hsl(${l==='lava'?24:l==='life'?330:hue(n)} 55% 62%)" opacity=".9"/><circle cx="26" cy="37" r="3" fill="#071820"/></svg>`;
+const MAPS=[...new Set(F.map(f=>f[2]))];
+const inMap=(f,m)=>f[2]===m||(f[3]+' '+f[5]).includes(m.replace(/^(A|O|Os|As) /,''));
+// regiões do mapa: [nome, x, y, largura, altura, cor, áreas de pesca dentro dela]
+const REG=[
+['O Berço',685,57,128,62,'#5a6a9a',[]],
+['Monte Plumídio',178,100,215,208,'#5a78b0',['Monte Plumídio']],
+['O Rochedo',400,165,120,143,'#8a8f96',['O Rochedo']],
+['A Cidadela',575,128,400,180,'#9a8a3a',['Salões Supremos','Memorium']],
+['Canais Pestilentos',982,165,323,68,'#4f7c90',['Canais Pestilentos','Lago Pálido']],
+['Areias de Karak',182,315,270,62,'#b25a7a',[]],
+['Bilebrejo',982,240,180,145,'#7f8a3c',['Bilebrejo']],
+['Baía de Fiarlongo',1168,318,228,90,'#3d8fc0',['Baía de Fiarlongo']],
+['Claustroforjas',540,316,300,116,'#6f7c8a',['Claustroforjas']],
+['Degraus Devastados',168,384,200,130,'#8a6a3a',[]],
+['Caminho dos Pecadores',852,392,228,62,'#a05a4a',['Caminho dos Pecadores']],
+['Cascomadeira',378,452,228,112,'#6f8a4a',['Cascomadeira']],
+['Campânula',612,437,118,136,'#a07040',[]],
+['Pântano Cinzento',738,462,400,80,'#5f8a8a',['Pântano Cinzento','Bosque dos Lumes']],
+['Verdânia',1145,462,248,80,'#4fa07a',['Verdânia']],
+['Covil dos Vermes',105,578,222,62,'#7a7a7a',['Covil dos Vermes']],
+['Vale dos Ossos',162,648,205,84,'#7a9a4a',['Gruta Musgosa']],
+['Trilha de Skarr',652,578,315,46,'#b0444a',[]],
+['A Medula',432,612,260,76,'#8a8a80',['A Medula']],
+['Campos Longínquos',975,552,290,168,'#8a8a5a',['Campos Longínquos']],
+['Ninho de Tecelã Atla',375,698,193,55,'#6a70b0',['Ninho de Tecelã Atla']],
+['Docas Profundas',700,632,268,132,'#c07a3a',['Docas Profundas']],
+['O Abismo',635,774,228,62,'#6a6a6a',['O Abismo']]];
+const ISL=['Ilhas Gêmeas','Enseada Mariscada','A Concha Salgada','Os Pilares','Mansão Rompessal','Recife Baixocorte','Forte dos Saqueadores','Gamorga Amaldiçoada','Profundezas Submersas'];
+ISL.forEach((n,i)=>REG.push([n,1440+(i%2)*182,150+Math.floor(i/2)*92,170,74,'#3d8fc0',[n],1]));
+const regFish=r=>F.map((f,i)=>i).filter(i=>r[6].some(s=>inMap(F[i],s)));
+const inSel=f=>map==='all'||(map[0]==='@'?REG.find(r=>r[0]===map.slice(1))[6].some(s=>inMap(f,s)):inMap(f,map));
+$('map').innerHTML='<option value="all">Todos os mapas</option>'+[...MAPS].sort((a,b)=>a.localeCompare(b,'pt')).map(m=>`<option>${esc(m)}</option>`).join('');
+function card(f,i){const n=i+1,[name,en,area,spot,l,odds,tip]=f,img=IMG[n];
+return `<article class="fish${got.has(n)?' done':''}" data-n="${n}">
+<button class="pic" aria-label="${got.has(n)?'Desmarcar':'Marcar'} ${esc(name)}" aria-pressed="${got.has(n)}">${img?`<img src="${img}" alt="${esc(name)}" loading="lazy">`:svg(n,l)}<span class="ck"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+<div><div class="n">#${n} · ${esc(en)}</div><h3>${esc(name)}</h3><div class="area">${esc(area)}</div>
+<p class="spot">${esc(spot)}</p>
+<div class="meta"><span class="lure l-${l}">${LURE[l]}</span></div>
+<div class="odds">Chance: ${esc(odds)}</div>${HINT[n]?`<div class="hint">No jogo: “${esc(HINT[n])}”</div>`:''}${tip?`<div class="tip">${esc(tip)}</div>`:''}</div></article>`}
+function draw(){
+const t=q.toLowerCase();
+const rows=F.map((f,i)=>[f,i]).filter(([f,i])=>(lure==='all'||f[4]===lure)&&(st==='all'||(st==='miss')!==got.has(i+1))&&inSel(f)&&(!t||f.slice(0,6).join(' ').toLowerCase().includes(t)));
+if(grp==='map'){const g=new Map();rows.forEach(r=>{const k=map!=='all'?map.replace(/^@/,''):r[0][2];if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
+const miss=rs=>rs.filter(([f,i])=>!got.has(i+1)).length;
+$('grid').innerHTML=[...g].sort((a,b)=>miss(b[1])-miss(a[1])||a[0].localeCompare(b[0],'pt')).map(([k,rs])=>{const c=rs.length-miss(rs);return `<div class="grp"><h2>${esc(k)}</h2><span>${c} de ${rs.length} ${rs.length===1?'capturado':'capturados'}${miss(rs)?` · ${miss(rs)===1?'falta 1':'faltam '+miss(rs)}`:''}</span></div>`+rs.map(([f,i])=>card(f,i)).join('')}).join('')}
+else $('grid').innerHTML=rows.map(([f,i])=>card(f,i)).join('');
+$('empty').hidden=rows.length>0;prog()}
+function prog(){const c=got.size;$('got').textContent=c;$('fill').style.width=(c/60*100)+'%';
+$('bar').querySelectorAll('i').forEach(x=>x.remove());$('bar').insertAdjacentHTML('beforeend',MS.slice(0,3).map(([m])=>`<i class="${c>=m?'ok':''}" style="left:${m/60*100}%"></i>`).join(''));
+$('marks').innerHTML=MS.map(([m,r,d])=>`<div class="mk${c>=m?' ok':''}"><b>${m}</b><strong>${r}</strong>${c>=m?'liberado':d}</div>`).join('')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...got]))}catch(e){}}
+// ===== conta (Supabase) =====
+const SB_URL='https://inxncpcoatehfwoxwwux.supabase.co',SB_KEY='sb_publishable_nS_FOgr_8jJvK61zJvYheg_lg6tYdLe';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+let user=null,note='';
+function authUI(){const el=$('auth');if(!sb){el.innerHTML='<span class="msg">Progresso salvo só neste navegador.</span>';return}
+if(user){const nm=(user.user_metadata?.full_name||user.email||'').split(' ')[0];
+el.innerHTML=`<span class="msg">${esc(note||('Progresso salvo na conta de '+nm))}</span><button class="btn" id="out">Sair</button>`;$('out').onclick=()=>sb.auth.signOut()}
+else el.innerHTML=`<span class="msg">${esc(note||'Entre para salvar o progresso em qualquer aparelho.')}</span><button class="btn pri" id="in">Entrar com Google</button>`,$('in').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})}
+async function pull(){const{data,error}=await sb.from('capturas').select('peixe');if(error){note='Não deu para carregar seu progresso. Recarregue a página.';authUI();return}
+const remote=new Set(data.map(r=>r.peixe)),extra=[...got].filter(n=>!remote.has(n));
+if(extra.length){const{error:e2}=await sb.from('capturas').insert(extra.map(peixe=>({peixe})));if(!e2)extra.forEach(n=>remote.add(n))}
+got=remote;save();note='';authUI();draw();drawMap()}
+async function toggle(n){const had=got.has(n);had?got.delete(n):got.add(n);save();
+if(!user)return;
+const{error}=had?await sb.from('capturas').delete().eq('peixe',n).eq('user_id',user.id):await sb.from('capturas').insert({peixe:n});
+if(error){had?got.add(n):got.delete(n);save();note='Não deu para salvar. Confira a conexão e tente de novo.';authUI();draw();drawMap()}}
+if(sb)sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?.user||null,changed=(u?.id)!==(user?.id);user=u;authUI();
+if(changed&&user)setTimeout(pull,0);if(changed&&!user&&ev==='SIGNED_OUT'){got=new Set();save();draw();drawMap()}});
+authUI();
+// ===== mapa =====
+function drawMap(){const out=[],cards=[];
+out.push('<g class="sea"><text class="hd" x="1616" y="128">Mar da Tristeza</text><path d="M1396 362 C1420 362 1420 190 1440 190" fill="none" stroke="#3d8fc0" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/></g>');
+REG.forEach(r=>{const[n,x,y,w,h,c,subs,isl]=r,ids=regFish(r),miss=ids.filter(i=>!got.has(i+1)).length,has=ids.length>0;
+const lb=n.length>(isl?11:16)&&w<240?n.split(' ').reduce((a,p)=>{const l=a[a.length-1];(l+' '+p).length>12&&l?a.push(p):a[a.length-1]=(l?l+' ':'')+p;return a},['']):[n];
+const fs=isl?15:19,ty=y+h/2-(lb.length-1)*fs*0.55+fs*0.35;
+out.push(`<g class="reg${has?'':' none'}" data-r="${esc(n)}" ${has?`tabindex="0" role="button" aria-label="${esc(n)}: ${miss?miss+' peixes faltando':'completa'}"`:''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c}" stroke="${c}"/>`+lb.map((t,j)=>`<text class="lb" x="${x+w/2}" y="${ty+j*fs*1.1}" style="font-size:${fs}px">${esc(t.toUpperCase())}</text>`).join('')+
+(has?`<g class="bd${miss?'':' ok'}"><circle cx="${x+w-4}" cy="${y+4}" r="17"/><text x="${x+w-4}" y="${y+11}">${miss||'✓'}</text></g>`:'')+'</g>');
+if(has)cards.push([n,miss,ids.length])});
+$('mapsvg').innerHTML=out.join('');
+$('rlist').innerHTML=cards.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt')).map(([n,m,t])=>`<button data-r="${esc(n)}"><span>${esc(n)}</span><b class="${m?'':'ok'}">${m?(m===1?'falta 1':'faltam '+m):'completa'}</b></button>`).join('')}
+function openReg(n){map='@'+n;let o=$('map').querySelector('option[data-reg]');if(!o){o=document.createElement('option');o.dataset.reg=1;$('map').appendChild(o)}o.value=map;o.textContent=n+' (região)';$('map').value=map;st='miss';$('st').value='miss';show('lista');draw();scrollTo(0,$('v-lista').offsetTop-10)}
+$('mapsvg').addEventListener('click',e=>{const g=e.target.closest('.reg');if(g&&!g.classList.contains('none'))openReg(g.dataset.r)});
+$('mapsvg').addEventListener('keydown',e=>{const g=e.target.closest('.reg');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openReg(g.dataset.r)}});
+$('rlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openReg(b.dataset.r)});
+// ===== abas =====
+function show(v){['lista','mapa'].forEach(k=>{$('t-'+k).setAttribute('aria-selected',k===v);$('v-'+k).hidden=k!==v});if(v==='mapa')drawMap();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+$('t-lista').onclick=()=>show('lista');$('t-mapa').onclick=()=>show('mapa');
+addEventListener('hashchange',()=>show(location.hash==='#mapa'?'mapa':'lista'));
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.pic');if(!b)return;const a=b.closest('.fish'),n=+a.dataset.n;
+toggle(n);
+if(st!=='all'||grp==='map')draw();else{a.classList.toggle('done',got.has(n));b.setAttribute('aria-pressed',got.has(n));b.setAttribute('aria-label',(got.has(n)?'Desmarcar ':'Marcar ')+F[n-1][0]);prog()}});
+$('lure').addEventListener('change',e=>{lure=e.target.value;draw()});
+$('st').addEventListener('change',e=>{st=e.target.value;draw()});
+$('map').addEventListener('change',e=>{map=e.target.value;draw()});
+$('grp').addEventListener('change',e=>{grp=e.target.value;draw()});
+$('q').addEventListener('input',e=>{q=e.target.value;draw()});
+addEventListener('claude:export',e=>e.detail.setRows('#grid',F.map((f,i)=>({'#':i+1,'Peixe':f[0],'Nome em inglês':f[1],'Área':f[2],'Onde pescar':f[3],'Isca':LURE[f[4]],'Chance':f[5],'Dica':f[6]||'','Capturado':got.has(i+1)?'sim':'não'}))));
+draw();show(location.hash==='#mapa'?'mapa':'lista');
+}
+</script>
+</body>
+</html>
