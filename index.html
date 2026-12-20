@@ -306,7 +306,7 @@ function authUI(){const el=$('auth');if(!sb){el.innerHTML='<span class="msg">Pro
 if(user){const nm=(user.user_metadata?.full_name||'').split(' ')[0]||(user.email||'').split('@')[0];
 el.innerHTML=`<span class="msg">${esc(note||('Progresso salvo na conta de '+nm))}</span><button class="btn" id="out">Sair</button>`;$('out').onclick=()=>sb.auth.signOut()}
 else{el.innerHTML=`<span class="msg">${esc(note||'Entre para salvar o progresso em qualquer aparelho.')}</span><button class="btn pri" id="in">Entrar com Google</button><button class="btn" id="inmail">Entrar com e-mail</button>`;
-$('in').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+$('in').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+'?entrou='+Date.now()}});
 $('inmail').onclick=openLogin}}
 function openLogin(){if($('login'))return $('lg-email').focus();
 $('auth').insertAdjacentHTML('afterend',`<form class="login" id="login" novalidate><button type="button" class="x" id="lg-x" aria-label="Fechar">×</button><h2>Entrar com e-mail</h2>
@@ -332,7 +332,7 @@ if(!user)return;
 const{error}=had?await sb.from('capturas').delete().eq('peixe',n).eq('user_id',user.id):await sb.from('capturas').insert({peixe:n});
 if(error){had?got.add(n):got.delete(n);save();note='Não deu para salvar. Confira a conexão e tente de novo.';authUI();draw();drawMap()}}
 if(sb)sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?.user||null,changed=(u?.id)!==(user?.id);user=u;authUI();
-if(u&&authHash())setTimeout(()=>history.replaceState(null,'',location.pathname+'#lista'),0);
+if(u&&(authHash()||location.search))setTimeout(()=>history.replaceState(null,'',location.pathname+'#lista'),0);
 if(changed&&user)setTimeout(pull,0);if(changed&&!user&&ev==='SIGNED_OUT'){got=new Set();save();draw();drawMap()}});
 authUI();
 // ===== mapa =====
