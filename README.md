@@ -4,8 +4,8 @@ Checklist dos 60 peixes (Reelbugs) da expansão **Sea of Sorrow** de *Hollow Kni
 
 - Lista com local de pesca, isca, chances e dicas, com filtros por mapa, isca e situação
 - Aba **Mapa** com quantos peixes ainda faltam em cada área
-- Login com Google (Supabase) para salvar o progresso em qualquer aparelho
+- Login com Google ou e-mail (Supabase) para salvar o progresso em qualquer aparelho
 
-Site: https://rafaelalvesa.github.io/peixes-silksong/
+Site: https://peixessilksong.com
 
 Hollow Knight: Silksong e as imagens dos peixes pertencem à Team Cherry. Site de fã, sem afiliação.
