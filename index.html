@@ -409,6 +409,16 @@ if(sb)sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?.user||null,changed=(u?.i
 if(u&&(authHash()||location.search))setTimeout(()=>history.replaceState(null,'',location.pathname+'#lista'),0);
 if(changed&&user)setTimeout(pull,0);if(changed&&!user&&ev==='SIGNED_OUT'){got=new Set();save();draw();drawMap()}});
 authUI();
+// ===== contador de visitas (sem cookies e sem IP: só aba, origem e tipo de aparelho) =====
+(function(){try{
+if(!sb||!/(^|\.)peixessilksong\.com$/.test(location.hostname)||sessionStorage.getItem('pp-visita'))return;
+sessionStorage.setItem('pp-visita','1');
+let origem='direto';try{if(document.referrer){const h=new URL(document.referrer).hostname.replace(/^www\./,'');
+origem=/(^|\.)peixessilksong\.com$/.test(h)||/supabase\.co$|accounts\.google\./.test(h)?'direto':/google\./.test(h)?'google':/reddit\.com$/.test(h)?'reddit':/discord/.test(h)?'discord':/(youtube\.com|youtu\.be)$/.test(h)?'youtube':/bing\.com$/.test(h)?'bing':h.slice(0,80)}}catch(e){}
+const toque=matchMedia('(pointer:coarse)').matches,larg=Math.min(screen.width,screen.height);
+const aparelho=toque?(larg<600?'celular':'tablet'):'computador';
+sb.from('visitas').insert({aba:location.hash==='#mapa'?'mapa':'lista',origem,aparelho}).then(()=>{},()=>{});
+}catch(e){}})();
 // ===== mapa =====
 function drawMap(){const out=[],cards=[];
 out.push('<g class="sea"><text class="hd" x="1616" y="128">Mar da Tristeza</text><path d="M1396 362 C1420 362 1420 190 1440 190" fill="none" stroke="#3d8fc0" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/></g>');
