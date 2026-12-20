@@ -332,6 +332,7 @@ if(!user)return;
 const{error}=had?await sb.from('capturas').delete().eq('peixe',n).eq('user_id',user.id):await sb.from('capturas').insert({peixe:n});
 if(error){had?got.add(n):got.delete(n);save();note='Não deu para salvar. Confira a conexão e tente de novo.';authUI();draw();drawMap()}}
 if(sb)sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?.user||null,changed=(u?.id)!==(user?.id);user=u;authUI();
+if(u&&authHash())setTimeout(()=>history.replaceState(null,'',location.pathname+'#lista'),0);
 if(changed&&user)setTimeout(pull,0);if(changed&&!user&&ev==='SIGNED_OUT'){got=new Set();save();draw();drawMap()}});
 authUI();
 // ===== mapa =====
@@ -350,9 +351,10 @@ $('mapsvg').addEventListener('click',e=>{const g=e.target.closest('.reg');if(g&&
 $('mapsvg').addEventListener('keydown',e=>{const g=e.target.closest('.reg');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openReg(g.dataset.r)}});
 $('rlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openReg(b.dataset.r)});
 // ===== abas =====
-function show(v){['lista','mapa'].forEach(k=>{$('t-'+k).setAttribute('aria-selected',k===v);$('v-'+k).hidden=k!==v});if(v==='mapa')drawMap();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+const authHash=()=>/access_token|refresh_token|error_description|[?&#]code=/.test(location.hash+location.search);
+function show(v){['lista','mapa'].forEach(k=>{$('t-'+k).setAttribute('aria-selected',k===v);$('v-'+k).hidden=k!==v});if(v==='mapa')drawMap();if(!authHash()&&location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
 $('t-lista').onclick=()=>show('lista');$('t-mapa').onclick=()=>show('mapa');
-addEventListener('hashchange',()=>show(location.hash==='#mapa'?'mapa':'lista'));
+addEventListener('hashchange',()=>{if(!authHash())show(location.hash==='#mapa'?'mapa':'lista')});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.pic');if(!b)return;const a=b.closest('.fish'),n=+a.dataset.n;
 toggle(n);
 if(st!=='all'||grp==='map')draw();else{a.classList.toggle('done',got.has(n));b.setAttribute('aria-pressed',got.has(n));b.setAttribute('aria-label',(got.has(n)?'Desmarcar ':'Marcar ')+F[n-1][0]);prog()}});
