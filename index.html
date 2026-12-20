@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-GCJNztS3qSV0uJOp1iaIhmT8XQsRMGDOfk4vAkcXvgg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://inxncpcoatehfwoxwwux.supabase.co wss://inxncpcoatehfwoxwwux.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-EpRIp+FxClskYLzaK1++/nTYPNC87Fy23xINfSinUxw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://inxncpcoatehfwoxwwux.supabase.co wss://inxncpcoatehfwoxwwux.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Peixes do Silksong: os 60 peixes do Mar da Tristeza, locais e iscas</title>
@@ -313,7 +313,7 @@ const F=[
 const MS=[[12,'Ritual do Linheiro','lista completa de dicas'],[22,'Isca de Lava','pesca em lava'],[36,'Chave do quarto','abre a Isca de Sangue Vital'],[60,'Coleção completa','troféu final']];
 const IMG=window.FISH_IMG||{};
 const KEY='reelbugs-sos-v1';
-let got=new Set();try{const v=localStorage.getItem(KEY);if(v)got=new Set(JSON.parse(v))}catch(e){}
+let got=new Set();try{const v=window.supabase&&localStorage.getItem(KEY);if(v)got=new Set(JSON.parse(v));else localStorage.removeItem(KEY)}catch(e){}
 // dicas que o próprio jogo mostra no catálogo do Raspão Servissal
 const HINT={16:'Em cavernas úmidas repletas de sal e algas.',40:'Ao lado do musgo, em um santuário de aranhas.',60:'Antigamente vivendo em cavernas verdejantes perdidas no tempo. Poderia ainda existir?'};
 let lure='all',st='all',map='all',grp='game',q='';
@@ -373,15 +373,15 @@ $('empty').hidden=rows.length>0;prog()}
 function prog(){const c=got.size;$('got').textContent=c;$('fill').style.width=(c/60*100)+'%';
 $('bar').querySelectorAll('i').forEach(x=>x.remove());$('bar').insertAdjacentHTML('beforeend',MS.slice(0,3).map(([m])=>`<i class="${c>=m?'ok':''}" style="left:${m/60*100}%"></i>`).join(''));
 $('marks').innerHTML=MS.map(([m,r,d])=>`<div class="mk${c>=m?' ok':''}"><b>${m}</b><strong>${r}</strong>${c>=m?'liberado':d}</div>`).join('')}
-function save(){try{localStorage.setItem(KEY,JSON.stringify([...got]))}catch(e){}}
+function save(){try{user?localStorage.setItem(KEY,JSON.stringify([...got])):localStorage.removeItem(KEY)}catch(e){}}
 // ===== conta (Supabase) =====
 const SB_URL='https://inxncpcoatehfwoxwwux.supabase.co',SB_KEY='sb_publishable_nS_FOgr_8jJvK61zJvYheg_lg6tYdLe';
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce'}}):null;
 let user=null,note='';
-function authUI(){const el=$('auth');if(!sb){el.innerHTML='<span class="msg">Progresso salvo só neste navegador.</span>';return}
+function authUI(){const el=$('auth');if(!sb){el.innerHTML='<span class="msg">Login indisponível agora: as marcações não serão salvas.</span>';return}
 if(user){const nm=(user.user_metadata?.full_name||'').split(' ')[0]||(user.email||'').split('@')[0];
 el.innerHTML=`<span class="msg">${esc(note||('Progresso salvo na conta de '+nm))}</span><button class="btn" id="out">Sair</button>`;$('out').onclick=()=>sb.auth.signOut()}
-else{el.innerHTML=`<span class="msg">${esc(note||'Entre para salvar o progresso em qualquer aparelho.')}</span><button class="btn pri" id="in">Entrar com Google</button><button class="btn" id="inmail">Entrar com e-mail</button>`;
+else{el.innerHTML=`<span class="msg">${esc(note||(got.size?'Suas marcações somem ao sair da página. Entre para salvá-las.':'Entre para salvar seu progresso.'))}</span><button class="btn pri" id="in">Entrar com Google</button><button class="btn" id="inmail">Entrar com e-mail</button>`;
 $('in').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+'?entrou='+Date.now()}});
 $('inmail').onclick=openLogin}}
 function openLogin(){if($('login'))return $('lg-email').focus();
@@ -400,16 +400,15 @@ if(up&&!data.session)return err('Conta criada. Confira seu e-mail para confirmar
 f.remove()};
 f.onsubmit=e=>{e.preventDefault();go(false)};$('lg-up').onclick=()=>{$('lg-pass').autocomplete='new-password';go(true)}}
 async function pull(){const{data,error}=await sb.from('capturas').select('peixe');if(error){note='Não deu para carregar seu progresso. Recarregue a página.';authUI();return}
-const remote=new Set(data.map(r=>r.peixe)),extra=[...got].filter(n=>!remote.has(n));
-if(extra.length){const{error:e2}=await sb.from('capturas').insert(extra.map(peixe=>({peixe})));if(!e2)extra.forEach(n=>remote.add(n))}
+const remote=new Set(data.map(r=>r.peixe));
 got=remote;save();note='';authUI();draw();drawMap()}
 async function toggle(n){const had=got.has(n);had?got.delete(n):got.add(n);save();
-if(!user)return;
+if(!user){authUI();return}
 const{error}=had?await sb.from('capturas').delete().eq('peixe',n).eq('user_id',user.id):await sb.from('capturas').insert({peixe:n});
 if(error){had?got.add(n):got.delete(n);save();note='Não deu para salvar. Confira a conexão e tente de novo.';authUI();draw();drawMap()}}
 if(sb)sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?.user||null,changed=(u?.id)!==(user?.id);user=u;authUI();
 if(u&&(authHash()||location.search))setTimeout(()=>history.replaceState(null,'',location.pathname+'#lista'),0);
-if(changed&&user)setTimeout(pull,0);if(changed&&!user&&ev==='SIGNED_OUT'){got=new Set();save();draw();drawMap()}});
+if(changed&&user)setTimeout(pull,0);if(!user&&(ev==='SIGNED_OUT'||ev==='INITIAL_SESSION')&&(ev==='SIGNED_OUT'||got.size)){got=new Set();save();draw();drawMap();authUI()}});
 authUI();
 // ===== contador de visitas (sem cookies e sem IP: só aba, origem e tipo de aparelho) =====
 (function(){try{
