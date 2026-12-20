@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-GCJNztS3qSV0uJOp1iaIhmT8XQsRMGDOfk4vAkcXvgg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://inxncpcoatehfwoxwwux.supabase.co wss://inxncpcoatehfwoxwwux.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Peixes do Silksong: os 60 peixes do Mar da Tristeza, locais e iscas</title>
 <meta name="description" content="Guia dos 60 peixes de Hollow Knight: Silksong (DLC Sea of Sorrow / Mar da Tristeza): onde pescar cada um, qual isca usar, chances por área, mapa e checklist que salva seu progresso.">
@@ -29,7 +31,7 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--silk);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
 <script src="peixes.js"></script>
 </head>
 <body>
@@ -374,7 +376,7 @@ $('marks').innerHTML=MS.map(([m,r,d])=>`<div class="mk${c>=m?' ok':''}"><b>${m}<
 function save(){try{localStorage.setItem(KEY,JSON.stringify([...got]))}catch(e){}}
 // ===== conta (Supabase) =====
 const SB_URL='https://inxncpcoatehfwoxwwux.supabase.co',SB_KEY='sb_publishable_nS_FOgr_8jJvK61zJvYheg_lg6tYdLe';
-const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce'}}):null;
 let user=null,note='';
 function authUI(){const el=$('auth');if(!sb){el.innerHTML='<span class="msg">Progresso salvo só neste navegador.</span>';return}
 if(user){const nm=(user.user_metadata?.full_name||'').split(' ')[0]||(user.email||'').split('@')[0];
